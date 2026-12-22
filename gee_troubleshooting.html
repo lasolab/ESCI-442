@@ -3183,7 +3183,7 @@ Tip
 <tr class="even">
 <td><code>Computation timed out.</code> or <code>User memory limit exceeded.</code> on an area sum.</td>
 <td>The region is too large to sum at this pixel size in one interactive request.</td>
-<td>Raise the <code>scale</code> and add <code>tileScale</code>, as L5.5 does, print one result at a time, and report the scale you used.</td>
+<td>Raise the <code>scale</code> and add <code>tileScale</code>, as L5.5 does, and report the scale you used. If the region is a layer of many detailed polygons, sum per polygon with <code>reduceRegions()</code> and add the rows, as in L5.5 Section 3.3, instead of merging them.</td>
 </tr>
 <tr class="odd">
 <td>The class areas do not add up to the area of the region.</td>

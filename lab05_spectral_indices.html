@@ -2790,11 +2790,11 @@ Note
 <figcaption>The Land layer drawn in Earth Engine. What is inside the yellow area, and what is not?</figcaption>
 </figure>
 </div>
-<p>The Land layer has 623 shapes and a statistic needs one region. L5.5 merges them with <code>.geometry()</code>: 623 polygons in, one region of many parts out. No weighting by polygon is needed afterward, because a sum or a mean over the merged region already counts every pixel once.</p>
+<p>The Land layer has 623 shapes, so a sum can run inside each one, giving a table with one row per polygon. Adding the rows gives the total for the bioregion. Because the polygons do not overlap, every pixel counts once.</p>
 </section>
 <section id="clipping-is-for-display-the-reducer-does-the-measuring" class="level3">
 <h3 class="anchored" data-anchor-id="clipping-is-for-display-the-reducer-does-the-measuring">Clipping is for display; the reducer does the measuring</h3>
-<p><code>.clipToCollection()</code> hides every pixel outside the shapes of a collection, and <code>.clip()</code> does the same for one geometry. Clipping changes what is drawn and what an export contains. It is not what restricts a statistic to a region. The <code>geometry</code> argument of the reducer does that.</p>
+<p><code>.clipToCollection()</code> hides every pixel outside the shapes of a collection, and <code>.clip()</code> does the same for one geometry. Clipping changes what is drawn and what an export contains. It is not what restricts a statistic to a region. The region we give the reducer does that: <code>geometry</code> in <code>reduceRegion()</code>, <code>collection</code> in <code>reduceRegions()</code>.</p>
 </section>
 <section id="the-area-of-a-class" class="level3">
 <h3 class="anchored" data-anchor-id="the-area-of-a-class">The area of a class</h3>
@@ -2802,9 +2802,9 @@ Note
 <ol type="1">
 <li>Make an image that is 1 inside the class and 0 outside it.</li>
 <li>Multiply it by the pixel-area image. Each pixel now holds its own area if it is in the class and 0 if it is not.</li>
-<li>Sum that image inside the polygon with <code>reduceRegion()</code>.</li>
+<li>Sum that image inside the polygon.</li>
 </ol>
-<p>L5.5 does this three times: for the region itself with no class at all, which gives the land area; for the pixels where both indices declined; and for every class of the class image at once, as a stack of bands summed in a single call. It then asks us to check the books. If the class areas do not add up to the land area, the gap is land with no data in one of the two summers, and it belongs in a report as its own number.</p>
+<p>L5.5 stacks six of these images as bands: the land itself with no class at all, which gives the land area; the pixels where both indices declined; and the four classes of the class image. It sums the stack first inside one polygon, Orcas Island, with <code>reduceRegion()</code>, the form to use for a study area that is a single shape. Then it sums the same stack inside all 623 polygons with <code>reduceRegions()</code> and adds the rows. We could instead merge the polygons into one region, but this coastline is so detailed that the sum times out. The script then asks us to check the books. If the class areas do not add up to the land area, the gap is land with no data in one of the two summers, and it belongs in a report as its own number.</p>
 <p>Two details of the sum are part of the method and are reported with the result. The first is the <em>scale</em>, the pixel size the sum is computed at. The land of the bioregion is large enough that a sum at Landsat’s 30 m can exceed what one interactive request allows, so L5.5 works at 90 m and says so. The second is the denominator. A class area divided by the land area of a bioregion is a statement about that bioregion. The same area divided by the area of our filter rectangle would be a statement about a rectangle.</p>
 <div class="no-icon callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2823,6 +2823,7 @@ Tip
 <li>In the Code Editor, open the <strong>Assets</strong> tab → <strong>NEW</strong> → <strong>Shape files</strong>. Select the <code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, and <code>.prj</code> files together (or one <code>.zip</code> of them).</li>
 <li>Set the asset ID to <code>project_aoi</code> inside your <code>ESCI442</code> folder, so its path reads <code>projects/&lt;your-cloud-project&gt;/assets/ESCI442/project_aoi</code>, and click <strong>UPLOAD</strong>. The <strong>Tasks</strong> tab shows the upload; it takes a minute or two.</li>
 </ol>
+<!-- SCREENSHOT NEEDED: the Code Editor's "Upload a new shapefile asset" dialog (Assets tab → NEW → Shape files) with the four files selected in the source-files box and the Asset ID field reading ESCI442/project_aoi under the reader's project; no personal project ID visible. Save as Images/Asset_Upload_Shapefile.png and insert here; caption: "The shapefile upload dialog: the files of one shapefile selected together, and the asset ID that becomes its path." -->
 <ol start="4" type="1">
 <li>Click the new asset in the <strong>Assets</strong> tab and copy its ID into the exercise script. Under <strong>Properties</strong>, record where the file came from and the date you downloaded it: an asset without a source is a boundary nobody can check.</li>
 <li>In the same dialog, click <strong>Share</strong> and tick <strong>Anyone can read</strong>. A script link runs with the permissions of whoever opens it, so without this step your script stops at its first line for every reader but you.</li>
@@ -2840,7 +2841,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Script L5.5 covers:</strong> a FeatureCollection loaded from an asset; the Land and Boundary layers; <code>.geometry()</code>; <code>.clipToCollection()</code>; <code>ee.Image.pixelArea()</code> and <code>reduceRegion()</code> with a sum, for one class and for every class at once; an optional export. Confirm <strong>Checkpoint L5-CP5</strong> before continuing.</p>
+<p><strong>Script L5.5 covers:</strong> a FeatureCollection loaded from an asset; the Land and Boundary layers; <code>.clipToCollection()</code>; <code>ee.Image.pixelArea()</code>; the area of every class at once, inside one polygon with <code>reduceRegion()</code> and inside all of them with <code>reduceRegions()</code> and <code>aggregate_sum()</code>; an optional export. Confirm <strong>Checkpoint L5-CP5</strong> before continuing.</p>
 </div>
 </div>
 <hr>
