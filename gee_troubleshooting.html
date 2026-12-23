@@ -2932,11 +2932,26 @@ Tip
 <td>Read the code table on the product’s catalog page and set <code>FIRE_MIN_CODE</code> and <code>FIRE_MAX_CODE</code> to the codes that mean fire.</td>
 </tr>
 <tr class="even">
+<td><code>Layer error: Image.visualize: No band named &#39;SR_B4&#39;. Available band names: [B4, B5, B6, B7, …]</code></td>
+<td>The image is from one of the first Landsats (1 to 3). Their bands are named <code>B4</code> to <code>B7</code>, with no <code>SR_</code> prefix, and there is no blue or shortwave-infrared band.</td>
+<td>Use the first column of the band table in L3.5.</td>
+</tr>
+<tr class="odd">
+<td>An image from Landsat 1, 2, or 3 is all black or all white.</td>
+<td>These products hold raw values from 0 to 255, not surface reflectance. The scale factor or the reflectance display range was applied to them.</td>
+<td>Skip the scale factor, and draw them from 0 to about 220.</td>
+</tr>
+<tr class="even">
+<td>An old image shows clouds although its cloud property is <code>0</code>.</td>
+<td>The property is an estimate, and for some older products it is not a useful one, so sorting by it does nothing.</td>
+<td>Look at the image. To see the next one, move the start date past its acquisition date.</td>
+</tr>
+<tr class="odd">
 <td><code>Tile error: memory capacity exceeded</code> on every layer at once.</td>
 <td>A global daily image (MODIS surface reflectance, a daily thermal-anomaly product) was drawn without <code>.clip()</code>.</td>
 <td>Clip the layer to the display region the script builds with <code>buffer()</code>. The clip changes the drawing only, not the printed values.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>The blue-green reef layers look flat and dark.</td>
 <td>They were drawn with <code>WATER_MAX</code> instead of <code>BATHY_MAX</code>, so the narrow range of water reflectance fills only the darkest part of the display.</td>
 <td>Use <code>max: BATHY_MAX</code> for the blue-green composites.</td>

@@ -2472,7 +2472,7 @@ font-size: 0.82rem;
   <ul class="collapse">
   <li><a href="#producing-the-annotation" id="toc-producing-the-annotation" class="nav-link" data-scroll-target="#producing-the-annotation">Producing the annotation</a></li>
   </ul></li>
-  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4 — Independent Exercise: Your Scenario, Your Decision</a></li>
+  <li><a href="#part-4" id="toc-part-4" class="nav-link" data-scroll-target="#part-4">Part 4 — Independent Exercise: One Change to the Scenario</a></li>
   <li><a href="#guiding-questions" id="toc-guiding-questions" class="nav-link" data-scroll-target="#guiding-questions">Guiding Questions</a></li>
   <li><a href="#what-to-submit" id="toc-what-to-submit" class="nav-link" data-scroll-target="#what-to-submit">What to Submit</a></li>
   </ul>
@@ -2540,7 +2540,7 @@ Tip
 <p>Every remote sensing project begins with a question, not a dataset. Before we open the Code Editor or type a collection ID, we need to know what we are trying to learn and what the thing we care about looks like on the ground: how big it is, how fast it changes, how long ago it started. The sensor comes second. That sounds obvious, and it is a discipline experienced analysts have to keep choosing. The easy path is to reach for the imagery we already know and then ask what it can tell us, which produces analyses shaped by the data we happened to have rather than the question we asked.</p>
 <p>In Lab 2 the decision was made for us. One Landsat 8 scene, named by its ID; the composites defined; the fire already visible when the image loaded. What stayed hidden was the reasoning behind that scene: why Landsat 8 and not Sentinel-2, why that date, why that extent. That reasoning is the subject of this lab.</p>
 <p>Cardille F3 surveys what the Earth Engine Data Catalog holds: Landsat collections spanning five decades, Sentinel-2, MODIS daily products, elevation models, land cover maps, climate records. Cardille F4 gives us the vocabulary to compare them: <em>spatial</em>, <em>temporal</em>, <em>spectral</em>, and <em>radiometric resolution</em>. Campbell Ch. 7 explains why the catalog looks the way it does: the Landsat program and its long record (Sections 7.3 and 7.9), the Landsat-like systems such as Sentinel-2 that followed it (7.4), and the broad-scale systems such as MODIS and VIIRS built for daily global coverage (7.5). Each of those families was designed around a different trade-off, and no design escapes trading one kind of resolution against another.</p>
-<p>Today we work through three monitoring scenarios. Each one names a real environmental problem, a place, and a deadline. For each, we search the catalog, test the candidates in the Console, look at what each one records, and decide which product can answer the question. Whether one sensor can serve all three is part of what we find out. The write-up covers one scenario of your choice, and the same decision is the first thing your project proposal has to make.</p>
+<p>Today we work through three monitoring scenarios. Each one names a real environmental problem, a place, and a deadline. For each, we search the catalog, test the candidates in the Console, look at what each one records, and decide which product can answer the question. Whether one sensor can serve all three is part of what we find out. Then each of us changes one condition of one scenario and finds out whether the choice still holds. The write-up covers that change, and the same kind of decision is the first thing your project proposal has to make.</p>
 <hr>
 <div class="no-icon callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2625,7 +2625,7 @@ Figure 1: Color-infrared composites from Sentinel-2 (left), Landsat 8 (center),
 </section>
 <section id="two-tools-every-scenario-uses" class="level3">
 <h3 class="anchored" data-anchor-id="two-tools-every-scenario-uses">Two tools every scenario uses</h3>
-<p>L3.1 ends with two short sections that the scenario scripts rely on. <strong>Section 3</strong> sorts a collection by its cloud property so that <code>.first()</code> returns the clearest image instead of whichever happens to come first, and keeps the collection (which answers “how many?”) apart from the image taken from it (which answers “what does it look like?”). <strong>Section 4</strong> masks an image so that only the pixels passing a test are drawn: select a band, test it, <code>updateMask()</code> with the test. The same three steps work on a band of category codes, which is how many catalog products that are not reflectance store their information.</p>
+<p>L3.1 ends with two short sections that the scenario scripts rely on. Two steps in the script are marked <strong>YOUR TURN</strong>: as in Lab 2, they ask us to adapt a step just shown, and they are practice, not graded. <strong>Section 3</strong> sorts a collection by its cloud property so that <code>.first()</code> returns the clearest image instead of whichever happens to come first, and keeps the collection (which answers “how many?”) apart from the image taken from it (which answers “what does it look like?”). <strong>Section 4</strong> masks an image so that only the pixels passing a test are drawn: select a band, test it, <code>updateMask()</code> with the test. The same three steps work on a band of category codes, which is how many catalog products that are not reflectance store their information.</p>
 <div class="no-icon callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2644,7 +2644,7 @@ Note
 </section>
 <section id="part-2" class="level2">
 <h2 class="anchored" data-anchor-id="part-2">Part 2 — Three Scenarios, Three Decisions</h2>
-<p>Open Scripts <strong>L3.2</strong>, <strong>L3.3</strong>, and <strong>L3.4</strong> in order. Each states one monitoring scenario with a purpose, a place, and a time constraint, and each tests more than one candidate before anything is chosen. We work through all three in class; one of them becomes your Independent Exercise (Part 4).</p>
+<p>Open Scripts <strong>L3.2</strong>, <strong>L3.3</strong>, and <strong>L3.4</strong> in order. Each states one monitoring scenario with a purpose, a place, and a time constraint, and each tests more than one candidate before anything is chosen. We work through all three in class. They are practice, not graded; the Independent Exercise (Part 4) starts from one of them and changes it.</p>
 <section id="the-decision-framework" class="level3">
 <h3 class="anchored" data-anchor-id="the-decision-framework">The decision framework</h3>
 <p>For each scenario, work through four steps:</p>
@@ -2654,7 +2654,11 @@ Note
 <li><strong>Filter to a usable image.</strong> <code>filterBounds</code>, <code>filterDate</code>, a cloud filter, and a sort, then test each candidate in the Console and look at what it records on the map.</li>
 <li><strong>Justify.</strong> Name the product, the constraint that decided it, and what the choice gives up compared with the alternatives.</li>
 </ol>
-<p>Each scenario script leaves its decisions to you, marked <strong>YOUR DECISION</strong> in CONFIGURATION. The WALKTHROUGH copy leaves them open too: the code around a decision is written out, the decision is not.</p>
+<p>Each scenario script marks two kinds of work:</p>
+<ul>
+<li><strong>YOUR TURN</strong> sections are practice with the code, as in L3.1. The WALKTHROUGH copy has their answers.</li>
+<li><strong>YOUR DECISION</strong> constants, in CONFIGURATION, are the question the scenario asks. The WALKTHROUGH copy leaves them open too. Make them from the Data Catalog before you uncomment the code that uses them.</li>
+</ul>
 </section>
 <section id="scenario-a-a-lake-that-has-been-shrinking-for-decades" class="level3">
 <h3 class="anchored" data-anchor-id="scenario-a-a-lake-that-has-been-shrinking-for-decades">Scenario A — A lake that has been shrinking for decades</h3>
@@ -2704,28 +2708,76 @@ Note
 </section>
 <section id="part-3" class="level2">
 <h2 class="anchored" data-anchor-id="part-3">Part 3 — Reading an Image with Campbell’s Eyes</h2>
-<p>Part 3 uses the image of the scenario you choose for the Independent Exercise (Part 4), drawn by the sensor you choose for it. Each scenario’s image rewards systematic visual reading: a basin and its former shoreline, a burning forest under smoke, a reef platform with its depth zones.</p>
+<p>Part 3 uses one image from your Independent Exercise (Part 4) or from the scenario it starts from. Pick the one with the most to read, not necessarily the one from the sensor you chose. Each scenario’s image rewards systematic visual reading: a basin and its former shoreline, a burning forest under smoke, a reef platform with its depth zones.</p>
 <p>Before annotating, examine the image at several zoom levels and toggle the composites the script draws. A feature that is obvious in one composite may be invisible in another, and a feature that is clear at one zoom may dissolve into pixels at the next.</p>
 <section id="producing-the-annotation" class="level3">
 <h3 class="anchored" data-anchor-id="producing-the-annotation">Producing the annotation</h3>
 <p>Take a screenshot of your image as displayed in Earth Engine, in the composite and at the zoom that show the most. Open it in PowerPoint or any image editor and add arrows or callout boxes for at least <strong>five</strong> of the eight <em>elements of image interpretation</em> Campbell defines in Section 6.4: <strong>tone</strong>, <strong>texture</strong>, <strong>shadow</strong>, <strong>pattern</strong>, <strong>association</strong>, <strong>shape</strong>, <strong>size</strong>, and <strong>site</strong>. For each labeled element, write one sentence on what it reveals about the place: not only what it looks like, but what physical or ecological reality it implies.</p>
-<p>Include at least one element that is <strong>absent or not distinguishable</strong> at your sensor’s pixel size. Name the element, the feature in which you would expect to see it at a finer pixel size, and why the current pixel size keeps it from appearing.</p>
+<p>Include at least one element that is <strong>absent or not distinguishable</strong> at the image’s pixel size. Name the element, the feature in which you would expect to see it at a finer pixel size, and why the current pixel size keeps it from appearing.</p>
 <hr>
 </section>
 </section>
 <section id="part-4" class="level2">
-<h2 class="anchored" data-anchor-id="part-4">Part 4 — Independent Exercise: Your Scenario, Your Decision</h2>
-<p><strong>The goal.</strong> Choose one of the three scenarios and carry its decision through to the end: identify the governing constraint, test the candidates, choose a product, and show the evidence that supports the choice and what the choice gives up. The write-up covers this scenario only. Pick the one whose reasoning you can argue best, not the one that looked easiest to code.</p>
+<h2 class="anchored" data-anchor-id="part-4">Part 4 — Independent Exercise: One Change to the Scenario</h2>
+<p>Open Script <strong>L3.5</strong> (EX1). This script has a STUDENT copy only: the section headers, a table of band names and scale factors, and pointers to the sections each part mirrors. The code is yours to write.</p>
+<p><strong>The goal.</strong> In class we chose a sensor for each scenario. Now one condition changes. Pick <strong>one</strong> of the six twists below and find out whether that choice still holds. If it does not, find what takes its place. Everything the twist does not mention stays as it was in the scenario.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 20%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Twist</th>
+<th>Starts from</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>A1</strong></td>
+<td>A, the lake</td>
+<td>The record has to start in <strong>1977</strong>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>A2</strong></td>
+<td>A, the lake</td>
+<td>The team needs an image of the lake <strong>every week</strong>, for the summer of 2005.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>B1</strong></td>
+<td>B, the fire</td>
+<td>There is <strong>no rush</strong>. Two months after the fire, the team wants a map of the edge of the burned area.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>B2</strong></td>
+<td>B, the fire</td>
+<td>The fire is in the <strong>Brazilian Amazon</strong>, in August 2019. The deadline is still 36 hours.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>C1</strong></td>
+<td>C, the reef</td>
+<td>The agency wants to see the same reef features in <strong>1998</strong>, a year of worldwide coral bleaching.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>C2</strong></td>
+<td>C, the reef</td>
+<td>A storm crosses the reef. The agency needs an image from the <strong>next three days</strong>, August 16 to 18, 2022.</td>
+</tr>
+</tbody>
+</table>
+<p>Some twists change the answer and some do not. “None of the products I tested can do this” is also an answer, when the evidence shows it. A1 is the most demanding twist, because it leads to older products with their own band names. If you have a twist of your own, ask first: some good ideas lead to places or years with no images at all.</p>
 <p><strong>The sequence.</strong></p>
 <ol type="1">
-<li><strong>Save your own copy.</strong> Open your completed STUDENT script for the scenario (L3.2, L3.3, or L3.4) and save it to your own folder with <strong>Save as</strong> (the course repository is read-only).</li>
-<li><strong>Name the constraint before you look at results.</strong> Write down which requirement of the scenario rules candidates out, and which only make one candidate better than another.</li>
-<li><strong>Read the evidence.</strong> Run the testing section (Section 1 of each scenario script) and read each candidate’s count, dates, or pixel size. Check each against its catalog page.</li>
-<li><strong>Make the decisions.</strong> Set the <strong>YOUR DECISION</strong> constants in CONFIGURATION (Scenario C: your study point) from the catalog pages you read, and run the script to the checkpoint.</li>
-<li><strong>Look at what the choice records.</strong> Compare your product’s layers with the alternatives at the same place and zoom, at the scale of the feature the scenario cares about.</li>
-<li><strong>Annotate the image</strong> (Part 3) and <strong>share the script</strong> with Get Link.</li>
+<li><strong>Save your own copy</strong> of L3.5 with <strong>Save as</strong>, and fill in the place and dates of your twist from the table in the script. For C1 and C2, use the reef point you found in L3.4.</li>
+<li><strong>Name the constraint before you look at results.</strong> Write down which condition the twist changes, and which sensors you expect it to rule out.</li>
+<li><strong>Test the candidates</strong> (Section 1). Count the images of at least four, one of them the sensor we chose in class. Search the catalog for others: the best candidate may be one we have not used yet. Check each count against the product’s catalog page.</li>
+<li><strong>Draw your choice</strong> (Section 2), in the composite that shows what the twist asks about. Look at the image before you trust its cloud property.</li>
+<li><strong>Draw the strongest candidate you rejected</strong> (Section 3), in the same composite, over the same place. Compare the two at the scale of the feature the scenario cares about.</li>
+<li><strong>Annotate an image</strong> (Part 3) and <strong>share the script</strong> with Get Link.</li>
 </ol>
-<p>This part mirrors L3.1 Sections 1–4 and the scenario script’s own walkthrough sections; nothing in it is new code. The write-up is judged on whether the evidence you show supports the choice you make, and on how clearly you name what the choice costs.</p>
+<p>Nothing in this part is a new method: it mirrors L3.1 to L3.4. The write-up is judged on whether the evidence you show supports the choice you make, and on how clearly you name what the choice costs.</p>
 <div class="no-icon callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2736,7 +2788,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Part 4 covers:</strong> the full decision cycle on one scenario, from the constraint to the evidence to the choice. Confirm the checkpoint of your scenario’s script (<strong>L3-CP2</strong>, <strong>L3-CP3</strong>, or <strong>L3-CP4</strong>) before writing up.</p>
+<p><strong>Part 4 covers:</strong> the full decision cycle on a problem we have not solved together, from the constraint to the evidence to the choice. Confirm <strong>Checkpoint L3-EX1</strong> before writing up.</p>
 </div>
 </div>
 <hr>
@@ -2756,31 +2808,31 @@ Tip
 <p><strong>Guiding Questions for Your Technical Analysis</strong></p>
 <p>Consider the following questions as you work through the lab and draft your technical analysis. They are thinking tools, not a required checklist; focus on the ones that most directly illuminate your own results.</p>
 <ul>
-<li><p><strong>The constraint that rules out.</strong> In your scenario, more than one resolution dimension matters. Which requirement eliminated candidates outright, and which only made one survivor better than another? What in the Console, rather than in the scenario text, showed you?</p></li>
+<li><p><strong>The constraint that rules out.</strong> In your twist, more than one resolution dimension matters. Which requirement eliminated candidates outright, and which only made one survivor better than another? What in the Console, rather than in the text of the twist, showed you?</p></li>
 <li><p><strong>What a count can and cannot say.</strong> An image count over a window is evidence about revisit. What does it leave out about whether a usable image exists at the moment the scenario needs one: cloud, the time of day of the overpass, the time it takes a product to be published?</p></li>
 <li><p><strong>A product, not just a sensor.</strong> Within the family you chose, the catalog offers several products: other missions, processing levels, derived products. What made yours fit better than its siblings, and what did its catalog page tell you that the Console did not?</p></li>
 <li><p><strong>What a pixel can hold.</strong> For the smallest feature your scenario cares about, how many of your sensor’s pixels cover it, and what happens to a pixel that straddles two surfaces? How did that limit which elements of interpretation you could label?</p></li>
-<li><p><strong>When the decision flips.</strong> Every choice trades one kind of resolution for another. What change to the scenario (a different deadline, area, era, or feature size) would make a rejected candidate the better choice?</p></li>
+<li><p><strong>How far it can move.</strong> Your twist changed one condition. How much further would that condition have to move before your answer changed again, and which candidate would take over?</p></li>
 </ul>
 </div>
 </div>
 </section>
 <section id="what-to-submit" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-to-submit">What to Submit</h2>
-<p>One PDF on Canvas, for the <strong>one scenario</strong> you chose in Part 4: your technical analysis in five sections, with the screenshots and the script link inside the sections where they are listed below.</p>
+<p>One PDF on Canvas, for the <strong>one twist</strong> you chose in Part 4: your technical analysis in five sections, with the screenshots and the script link inside the sections where they are listed below.</p>
 <ul class="task-list">
-<li><label><input type="checkbox"><strong>Study Area</strong> — ≤ 100 words: the scenario’s place and what is being monitored; Scenario C: how you located your point, with its coordinates</label></li>
-<li><label><input type="checkbox"><strong>Data</strong> — table, one row per collection your script loaded, including the candidates you rejected: product name, collection ID, sensor, pixel size, revisit time, date range in the archive, and, for each image drawn, its acquisition date</label></li>
-<li><label><input type="checkbox"><strong>Methods</strong> — 150–250 words: the governing constraint and how you identified it, how you searched the catalog, the filters, cloud threshold and sort and why, and each Decision you set in CONFIGURATION with its reason, in sequence</label>
+<li><label><input type="checkbox"><strong>Study Area</strong> — ≤ 100 words: your twist, its place, and what is being monitored; C1 and C2: the coordinates of your reef point</label></li>
+<li><label><input type="checkbox"><strong>Data</strong> — table, one row per collection your script tested, including the candidates you rejected: product name, collection ID, sensor, pixel size, revisit time, date range in the archive, and, for each image drawn, its acquisition date</label></li>
+<li><label><input type="checkbox"><strong>Methods</strong> — 150–250 words: the condition your twist changes and the constraint that now decides the question, how you searched the catalog and picked your candidates, and the dates, filters, and composite you used, each with its reason, in sequence</label>
 <ul class="task-list">
-<li><label><input type="checkbox"><strong>Script link</strong> — at the end of Methods, the Get Link from your saved copy of the scenario script (code itself is not pasted)</label></li>
+<li><label><input type="checkbox"><strong>Script link</strong> — at the end of Methods, the Get Link from your saved copy of L3.5 (code itself is not pasted)</label></li>
 </ul></li>
-<li><label><input type="checkbox"><strong>Results</strong> — 150–250 words: the product you chose, the evidence for it stated as numbers from Screenshots 1 and 2, and what the strongest rejected candidate could not do. Place the screenshots below in this section as figures and refer to each by its number</label>
+<li><label><input type="checkbox"><strong>Results</strong> — 150–250 words: whether the choice we made in class still holds, the product you chose, the evidence for it stated as numbers from Screenshots 1 and 2, what the choice gives up, and what the strongest rejected candidate could not do. Place the screenshots below in this section as figures and refer to each by its number</label>
 <ul class="task-list">
-<li><label><input type="checkbox"><strong>Screenshot 1</strong> — the Console after the testing section of your scenario script (Section 1), showing every candidate’s labeled line: the image counts (Scenarios A and B) or the counts and <code>nominal scale (m)</code> lines (Scenario C)</label></li>
+<li><label><input type="checkbox"><strong>Screenshot 1</strong> — the Console after Section 1 of L3.5, showing the labeled image count of every candidate</label></li>
 <li><label><input type="checkbox"><strong>Screenshot 2</strong> — the Console with the image you used for your decision printed and expanded, so that its ID (with the acquisition date) and its band list are readable, and, for a Landsat or Sentinel-2 image, its cloud property</label></li>
-<li><label><input type="checkbox"><strong>Screenshot 3</strong> — the map with the Layers manager open, so that every layer name your scenario script draws is readable, zoomed to the place and scale that best shows the evidence for your choice</label></li>
-<li><label><input type="checkbox"><strong>Screenshot 4</strong> — your annotated interpretation image from Part 3: at least five labeled elements, each with its one-sentence explanation, one element absent at your sensor’s pixel size named and explained, and a caption giving the sensor, the image date, and the location</label></li>
+<li><label><input type="checkbox"><strong>Screenshot 3</strong> — two maps side by side, your choice and the strongest candidate you rejected, over the same place at the same zoom, with the Layers manager open so that the layer names are readable</label></li>
+<li><label><input type="checkbox"><strong>Screenshot 4</strong> — your annotated interpretation image from Part 3: at least five labeled elements, each with its one-sentence explanation, one element absent at that pixel size named and explained, and a caption giving the sensor, the image date, and the location</label></li>
 </ul></li>
 <li><label><input type="checkbox"><strong>Limitations</strong> — ≥ 3, 50–100 words each; <em>what a count of acquisitions says about the images that are actually usable · what one image per date can and cannot establish · the difference between detecting a feature and measuring it at your sensor’s pixel size</em></label></li>
 <li><label><input type="checkbox">File name: <code>Lastname_Firstname_Lab3.pdf</code></label></li>
